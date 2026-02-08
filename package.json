@@ -1,0 +1,29 @@
+{
+  "name": "clinica-dental-backend",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de citas para dentista freelance",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start-multi": "node server-multi.js",
+    "dev": "nodemon server.js",
+    "dev-multi": "nodemon server-multi.js",
+    "setup": "node setup.js",
+    "setup-multi": "node setup-multi.js"
+  },
+  "keywords": ["dental", "citas", "agenda", "nodejs", "express", "mongodb"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "nodemailer": "^6.9.7",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

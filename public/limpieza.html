@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Limpieza - Clínica Dental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #00b4d8;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --dark: #03045e;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8f9fa; }
+        
+        /* Login igual que dentista.html */
+        .login-container { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), #0077b6); }
+        .login-box { background: white; padding: 40px; border-radius: 15px; max-width: 400px; width: 90%; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input { width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; }
+        .btn { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; }
+        .btn-primary { background: var(--primary); color: white; width: 100%; }
+        
+        .dashboard { display: none; }
+        .header { background: white; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-between; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 20px; }
+        
+        .sala-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .sala-disponible {
+            border-left: 5px solid var(--success);
+        }
+        
+        .sala-ocupada {
+            border-left: 5px solid var(--danger);
+            opacity: 0.6;
+        }
+        
+        .sala-limpiando {
+            border-left: 5px solid var(--warning);
+        }
+        
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+    </style>
+</head>
+<body>
+    <!-- Login -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>🧹 Panel de Limpieza</h1>
+            <div id="loginError" style="color: red; display: none; margin-bottom: 15px;"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <div class="header">
+            <h1><i class="fas fa-broom"></i> Panel de Limpieza</h1>
+            <div>
+                <span id="userName"></span>
+                <button class="btn btn-danger" onclick="logout()">Salir</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Marcaje -->
+            <div class="sala-card">
+                <h2><i class="fas fa-clock"></i> Marcaje</h2>
+                <div id="marcajeInfo">No has marcado hoy</div>
+                <button id="btnMarcar" class="btn btn-success" onclick="marcar()">Marcar</button>
+                <div>Horas trabajadas: <span id="horas">0</span></div>
+            </div>
+
+            <!-- Salas Disponibles -->
+            <h2><i class="fas fa-door-open"></i> Salas Disponibles para Limpieza</h2>
+            <div id="salasContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let token = localStorage.getItem('limpiezaToken');
+        let user = JSON.parse(localStorage.getItem('limpiezaUser') || 'null');
+
+        if (token && user?.rol === 'LIMPIEZA') showDashboard();
+        else document.getElementById('loginPage').style.display = 'flex';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const data = await res.json();
+                if (data.usuario.rol !== 'LIMPIEZA') throw new Error('Panel solo para limpieza');
+                token = data.token;
+                user = data.usuario;
+                localStorage.setItem('limpiezaToken', token);
+                localStorage.setItem('limpiezaUser', JSON.stringify(user));
+                showDashboard();
+            } catch (err) {
+                document.getElementById('loginError').textContent = err.message;
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('userName').textContent = user.nombre;
+            cargarSalas();
+            cargarMarcajes();
+            setInterval(cargarSalas, 60000);
+        }
+
+        function logout() {
+            localStorage.clear();
+            location.reload();
+        }
+
+        async function cargarMarcajes() {
+            try {
+                const res = await fetch(`${API_URL}/marcaje/mis-marcajes`, {
+                    headers: {'Authorization': `Bearer ${token}`}
+                });
+                const data = await res.json();
+                if (data.ultimoMarcaje) {
+                    const hora = new Date(data.ultimoMarcaje.timestamp).toLocaleTimeString();
+                    document.getElementById('marcajeInfo').innerHTML = 
+                        `${data.ultimoMarcaje.tipo.toUpperCase()}: ${hora}`;
+                }
+                document.getElementById('horas').textContent = data.horasTrabajadas || '0';
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function marcar() {
+            // Determinar tipo basado en último marcaje
+            const tipo = 'entrada'; // Simplificado
+            try {
+                await fetch(`${API_URL}/marcaje`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({tipo})
+                });
+                alert('✅ Marcaje registrado');
+                cargarMarcajes();
+            } catch (err) {
+                alert('❌ Error: ' + err.message);
+            }
+        }
+
+        async function cargarSalas() {
+            try {
+                const res = await fetch(`${API_URL}/salas/disponibles-limpieza`, {
+                    headers: {'Authorization': `Bearer ${token}`}
+                });
+                const salas = await res.json();
+                const container = document.getElementById('salasContainer');
+                container.innerHTML = '';
+                
+                salas.forEach(sala => {
+                    const div = document.createElement('div');
+                    const clase = sala.disponibleAhora ? 'sala-disponible' : 'sala-ocupada';
+                    div.className = `sala-card ${clase}`;
+                    div.innerHTML = `
+                        <h3>${sala.numero} - ${sala.dentistaAsignado?.nombre || 'Sin asignar'}</h3>
+                        ${sala.disponibleAhora ? `
+                            <p>✅ Disponible hasta: ${sala.disponibleHasta}</p>
+                            ${sala.necesitaLimpieza ? `
+                                <p style="color: var(--warning);">⚠️ Necesita limpieza</p>
+                                <button class="btn btn-success" onclick="iniciarLimpieza('${sala._id}')">
+                                    Iniciar Limpieza
+                                </button>
+                            ` : '<p style="color: var(--success);">✨ Ya está limpia</p>'}
+                        ` : `
+                            <p>🔴 Ocupada - ${sala.citaActual?.paciente || 'En uso'}</p>
+                            <p>Disponible a las: ${sala.citaActual?.horaFin || '-'}</p>
+                        `}
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function iniciarLimpieza(salaId) {
+            try {
+                await fetch(`${API_URL}/limpieza/iniciar`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({salaId})
+                });
+                alert('✅ Limpieza iniciada');
+                cargarSalas();
+            } catch (err) {
+                alert('❌ Error');
+            }
+        }
+    </script>
+</body>
+</html>

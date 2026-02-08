@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Dentista - Clínica Dental</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00b4d8;
+            --secondary: #0077b6;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --dark: #03045e;
+            --light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+        }
+
+        /* Login */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .error-message {
+            background: #fee;
+            color: var(--danger);
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Marcaje */
+        .marcaje-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .marcaje-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .ultimo-marcaje {
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .btn-marcaje {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        /* Agenda */
+        .agenda-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .cita-item {
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            display: grid;
+            grid-template-columns: 100px 1fr 150px auto;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cita-item.libre {
+            border-left-color: var(--success);
+            background: #d4edda;
+        }
+
+        .cita-item.almuerzo {
+            border-left-color: var(--warning);
+            background: #fff3cd;
+        }
+
+        .cita-hora {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .cita-paciente {
+            font-size: 1rem;
+        }
+
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .badge.pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.confirmada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.en_atencion {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .badge.completada {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .cita-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>👨‍⚕️ Panel Dentista</h1>
+            
+            <div id="loginError" class="error-message"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-tooth"></i> Panel Dentista</h1>
+                <div id="relojTiempoReal"></div>
+            </div>
+            <div class="user-info">
+                <div>
+                    <div id="userName" style="font-weight: bold;"></div>
+                    <div id="userEspecialidad" style="font-size: 0.9rem; color: #666;"></div>
+                </div>
+                <button class="btn btn-danger" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Marcaje -->
+            <div class="marcaje-card">
+                <h2><i class="fas fa-clock"></i> Sistema de Marcaje</h2>
+                <div class="marcaje-status">
+                    <div id="ultimoMarcaje" class="ultimo-marcaje">
+                        <div style="font-size: 0.9rem; color: #666;">Último marcaje:</div>
+                        <div id="marcajeInfo" style="font-weight: bold; margin-top: 5px;">
+                            No has marcado hoy
+                        </div>
+                    </div>
+                    <div>
+                        <button id="btnMarcarEntrada" class="btn btn-success btn-marcaje" onclick="marcar('entrada')">
+                            🟢 Marcar Entrada
+                        </button>
+                        <button id="btnMarcarSalida" class="btn btn-danger btn-marcaje" onclick="marcar('salida')" style="display: none;">
+                            🔴 Marcar Salida
+                        </button>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    <strong>⏱️ Horas trabajadas hoy:</strong> <span id="horasTrabajadas">0.00</span> horas
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-day" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div class="number" id="citasHoy">0</div>
+                    <div>Citas de Hoy</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-clock" style="font-size: 2rem; color: var(--warning);"></i>
+                    <div class="number" id="pendientes">0</div>
+                    <div>Pendientes</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; color: var(--success);"></i>
+                    <div class="number" id="completadas">0</div>
+                    <div>Completadas</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-hourglass-half" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div class="number" id="tiempoLibre">0</div>
+                    <div>Horas Libres</div>
+                </div>
+            </div>
+
+            <!-- Agenda -->
+            <div class="agenda-card">
+                <h2><i class="fas fa-calendar-alt"></i> Mi Agenda de Hoy</h2>
+                <p style="color: #666; margin-bottom: 20px;">
+                    <i class="fas fa-door-open"></i> Sala asignada: <strong id="salaAsignada">-</strong>
+                </p>
+                
+                <div id="loading" class="loading">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i>
+                    <p>Cargando agenda...</p>
+                </div>
+
+                <div id="agendaContainer" style="display: none;"></div>
+
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <i class="fas fa-calendar-times" style="font-size: 4rem;"></i>
+                    <h3>No tienes citas programadas hoy</h3>
+                    <p>¡Disfruta tu día libre!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dentista.js"></script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sonrisa - Odontología Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+                <span>Dr. Sonrisa</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agendar">Agendar Cita</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenido a Dr. Sonrisa</h1>
+            <p>Tu sonrisa perfecta es nuestra prioridad</p>
+            <a href="#agendar" class="btn-primary">Agendar Cita Ahora</a>
+        </div>
+    </section>
+
+    <!-- Sobre Mí -->
+    <section id="sobre-mi" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Sobre Mí</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=400&fit=crop" alt="Dr. Sonrisa">
+                </div>
+                <div class="about-text">
+                    <h3>Dr. Juan Pérez Sonrisa</h3>
+                    <p class="subtitle">Odontólogo General - Especialista en Estética Dental</p>
+                    <p>Con más de 10 años de experiencia en odontología general y estética dental, mi misión es proporcionar atención dental de la más alta calidad en un ambiente cómodo y acogedor.</p>
+                    <p>Graduado de la Universidad de Chile, con especialización en Odontología Estética en Estados Unidos. Me apasiona ayudar a mis pacientes a recuperar su confianza a través de una sonrisa saludable y hermosa.</p>
+                    <div class="credentials">
+                        <div class="credential-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Universidad de Chile</span>
+                        </div>
+                        <div class="credential-item">
+                            <i class="fas fa-award"></i>
+                            <span>10+ años de experiencia</span>
+                        </div>
+                        <div class="credential-item">
+                            <i class="fas fa-certificate"></i>
+                            <span>Certificado en Estética Dental</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nuestros Servicios</h2>
+                <div class="divider"></div>
+                <p>Ofrecemos una amplia gama de tratamientos dentales</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Odontología General</h3>
+                    <p>Limpiezas, obturaciones, extracciones y tratamientos preventivos para mantener tu salud bucal.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Estética Dental</h3>
+                    <p>Blanqueamiento, carillas, diseño de sonrisa para que luzcas tu mejor versión.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3>Endodoncia</h3>
+                    <p>Tratamiento de conductos con tecnología de última generación para salvar tus dientes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3>Ortodoncia</h3>
+                    <p>Brackets y alineadores invisibles para corregir la posición de tus dientes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>Implantes Dentales</h3>
+                    <p>Reemplazo de dientes perdidos con implantes de alta calidad y durabilidad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Odontopediatría</h3>
+                    <p>Atención especializada y cariñosa para los más pequeños de la familia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema de Agendamiento -->
+    <section id="agendar" class="appointment">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agendar Cita</h2>
+                <div class="divider"></div>
+                <p>Selecciona la fecha y hora que más te convenga</p>
+            </div>
+            <div class="appointment-container">
+                <form id="appointmentForm" class="appointment-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fecha">Fecha *</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hora">Hora *</label>
+                            <select id="hora" name="hora" required>
+                                <option value="">Seleccione una hora</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="servicio">Tipo de Servicio *</label>
+                        <select id="servicio" name="servicio" required>
+                            <option value="">Seleccione un servicio</option>
+                            <option value="odontologia-general">Odontología General</option>
+                            <option value="estetica-dental">Estética Dental</option>
+                            <option value="endodoncia">Endodoncia</option>
+                            <option value="ortodoncia">Ortodoncia</option>
+                            <option value="implantes">Implantes Dentales</option>
+                            <option value="odontopediatria">Odontopediatría</option>
+                            <option value="emergencia">Emergencia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje Adicional (opcional)</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos brevemente el motivo de tu consulta..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Confirmar Cita</button>
+                </form>
+
+                <div class="appointment-info">
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Horario de Atención</h3>
+                        <p><strong>Lunes a Viernes:</strong> 9:00 AM - 6:00 PM</p>
+                        <p><strong>Sábados:</strong> 9:00 AM - 2:00 PM</p>
+                        <p><strong>Domingos:</strong> Cerrado</p>
+                    </div>
+                    
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>Información Importante</h3>
+                        <ul>
+                            <li>Llega 10 minutos antes de tu cita</li>
+                            <li>Trae tu cédula de identidad</li>
+                            <li>Si tienes seguro, trae tu tarjeta</li>
+                            <li>Cancelaciones con 24hrs de anticipación</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>¿Necesitas ayuda?</h3>
+                        <p>Llámanos directamente:</p>
+                        <p class="phone-number">+56 9 1234 5678</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto y Ubicación -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contacto y Ubicación</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Dirección</h3>
+                            <p>Avenida Providencia 1234, Oficina 56</p>
+                            <p>Providencia, Santiago, Chile</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+56 9 1234 5678</p>
+                            <p>+56 2 2345 6789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>contacto@drsonrisa.cl</p>
+                            <p>citas@drsonrisa.cl</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-share-alt"></i>
+                        <div>
+                            <h3>Redes Sociales</h3>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.8976391432986!2d-70.61148668479656!3d-33.42694338077341!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662cf5c4a43e0cb%3A0xd06df3366b8b4e3b!2sAv.%20Providencia%2C%20Providencia%2C%20Regi%C3%B3n%20Metropolitana%2C%20Chile!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-tooth"></i> Dr. Sonrisa</h3>
+                    <p>Tu sonrisa perfecta es nuestra prioridad. Atención dental profesional y de confianza.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobre-mi">Sobre Mí</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#agendar">Agendar Cita</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Horario</h3>
+                    <p>Lunes - Viernes: 9:00 AM - 6:00 PM</p>
+                    <p>Sábados: 9:00 AM - 2:00 PM</p>
+                    <p>Domingos: Cerrado</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dr. Sonrisa. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>¡Cita Agendada!</h2>
+            <p>Tu cita ha sido registrada exitosamente. Recibirás un email de confirmación en breve.</p>
+            <button class="btn-primary" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
